@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portfolio — Michael Smith</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: "hsl(var(--bg))",
+          surface: "hsl(var(--surface))",
+          "text-primary": "hsl(var(--text))",
+          muted: "hsl(var(--muted))",
+          stroke: "hsl(var(--stroke))",
+        },
+        fontFamily: {
+          body: ["Inter", "sans-serif"],
+          display: ["'Instrument Serif'", "serif"],
+        },
+        animation: {
+          "scroll-down": "scroll-down 1.5s ease-in-out infinite",
+          "role-fade-in": "role-fade-in 0.4s ease-out",
+          "gradient-shift": "gradient-shift 6s ease infinite",
+        },
+        keyframes: {
+          "scroll-down": {
+            "0%": { transform: "translateY(-100%)" },
+            "100%": { transform: "translateY(200%)" },
+          },
+          "role-fade-in": {
+            "0%": { opacity: 0, transform: "translateY(8px)" },
+            "100%": { opacity: 1, transform: "translateY(0)" },
+          },
+          "gradient-shift": {
+            "0%": { backgroundPosition: "0% 50%" },
+            "50%": { backgroundPosition: "100% 50%" },
+            "100%": { backgroundPosition: "0% 50%" },
+          },
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  :root {
+    --bg: 0 0% 4%;
+    --surface: 0 0% 8%;
+    --text: 0 0% 96%;
+    --muted: 0 0% 53%;
+    --stroke: 0 0% 12%;
+    --accent: 0 0% 96%;
+  }
+
+  html, body { background: hsl(var(--bg)); color: hsl(var(--text)); }
+  body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+
+  .accent-gradient {
+    background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+  }
+  .accent-gradient-anim {
+    background: linear-gradient(90deg, #89AACC 0%, #4E85BF 50%, #89AACC 100%);
+    background-size: 200% 200%;
+    animation: gradient-shift 6s ease infinite;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: hsl(var(--bg)); }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--stroke)); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2a2a2a; }
+
+  /* Halftone overlay */
+  .halftone {
+    background-image: radial-gradient(circle, #000 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+
+  /* Tabular numerals */
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+
+  /* Smooth scroll */
+  html { scroll-behavior: smooth; }
+
+  /* Hide horizontal scrollbar on marquee */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+
+  /* Logo gradient ring */
+  .logo-ring {
+    background: conic-gradient(from 0deg, #89AACC, #4E85BF, #89AACC);
+    transition: transform 0.5s ease;
+  }
+  .logo-ring:hover { transform: rotate(-180deg); }
+
+  /* Gradient hover border helper */
+  .gradient-border-hover {
+    position: relative;
+  }
+  .gradient-border-hover::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #89AACC 0%, #4E85BF 50%, #89AACC 100%);
+    background-size: 200% 200%;
+    animation: gradient-shift 6s ease infinite;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+  }
+  .gradient-border-hover:hover::before { opacity: 1; }
+
+  /* Image placeholders — subtly striped */
+  .placeholder-bg {
+    background-color: #141414;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 8px);
+  }
+
+  /* Reduce flash on initial paint */
+  #app:empty::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: hsl(var(--bg));
+  }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/framer-motion@11.0.8/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+</head>
+<body class="bg-bg text-text-primary font-body">
+  <div id="app"></div>
+
+  <script type="text/babel" src="src/loading.jsx"></script>
+  <script type="text/babel" src="src/hero.jsx"></script>
+  <script type="text/babel" src="src/works.jsx"></script>
+  <script type="text/babel" src="src/service-carousel.jsx"></script>
+  <script type="text/babel" src="src/journal.jsx"></script>
+  <script type="text/babel" src="src/explorations.jsx"></script>
+  <script type="text/babel" src="src/stats.jsx"></script>
+  <script type="text/babel" src="src/contact.jsx"></script>
+  <script type="text/babel" src="src/app.jsx"></script>
+</body>
+</html>
