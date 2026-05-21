@@ -10,11 +10,8 @@ function Navbar({ active, setActive, scrolled }) {
         }`}
       >
         {/* Logo */}
-        <a href="#hero" className="relative w-9 h-9 rounded-full flex items-center justify-center group transition-transform duration-300 hover:scale-110">
-          <span className="absolute inset-0 rounded-full logo-ring"></span>
-          <span className="absolute inset-[2px] rounded-full bg-bg flex items-center justify-center">
-            <span className="font-display italic text-[13px] text-text-primary">AQ</span>
-          </span>
+        <a href="#hero" className="w-9 h-9 flex items-center justify-center group transition-transform duration-300 hover:scale-110">
+          <img src="logo-noema-agent.svg" alt="Noema Agent" className="w-full h-full object-contain" />
         </a>
 
         <span className="hidden sm:block w-px h-5 bg-stroke mx-1"></span>
